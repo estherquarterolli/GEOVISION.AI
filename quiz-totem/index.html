@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>GeoVision · Responda e ganhe</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Ícones dos brindes (reaproveitados na roleta e na tela de prêmio) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-garrafa" viewBox="0 0 100 100">
+      <rect x="38" y="4" width="24" height="14" rx="4" fill="#0a3a52"/>
+      <rect x="42" y="16" width="16" height="8" fill="#0e5c82"/>
+      <path d="M34 24h32l6 14-6 11 8 13-8 13 6 12-6 11H34l-6-11 6-12-8-13 8-13-6-11z" fill="#f2811d"/>
+      <path d="M32 38h36M28 62h44M34 74h32M30 50h40" stroke="#d96f12" stroke-width="3" stroke-linecap="round"/>
+      <path d="M40 30v52" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-chaveiro" viewBox="0 0 100 100">
+      <circle cx="50" cy="13" r="9" fill="none" stroke="#6b7280" stroke-width="4"/>
+      <path d="M50 22v10" stroke="#6b7280" stroke-width="4"/>
+      <circle cx="50" cy="62" r="30" fill="#0e5c82"/>
+      <g fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2.5">
+        <ellipse cx="50" cy="62" rx="13" ry="30"/><path d="M20 62h60M24 46h52M24 78h52"/>
+      </g>
+      <path d="M36 40c6-8 16-11 26-8" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <circle cx="73" cy="44" r="6" fill="#f2811d"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="stage">
+  <svg id="bg" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div id="admin-hotspot"></div>
+
+  <!-- ============ INÍCIO ============ -->
+  <section class="screen active" id="s-home">
+    <svg class="ribbons" id="ribbons-home" viewBox="0 0 1080 1920" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+    <div class="brand-card"><img src="marcas.png?v=2" alt="GeoVision e Jovens Cientistas Cariocas"></div>
+
+    <div class="hero">
+      <div class="hero-kicker">Desafio das rachaduras</div>
+      <h1>Responda<br><span>e ganhe!</span></h1>
+    </div>
+
+    <button class="btn btn-primary btn-xl" data-go="difficulty">Iniciar desafio</button>
+
+    <div class="partners"><img src="parceiros.png" alt="Prefeitura do Rio · Ciência, Tecnologia e Inovação · Parceria CIEDS"></div>
+  </section>
+
+  <!-- ============ DIFICULDADE ============ -->
+  <section class="screen" id="s-difficulty">
+    <div class="logo-card"><img src="logo.jpg" alt="GeoVision"></div>
+    <h2 class="title">Escolha seu desafio</h2>
+    <p class="subtitle">Quanto mais difícil, maiores as chances de um brinde melhor.</p>
+    <div class="diff-list">
+      <button class="diff diff-facil" data-diff="facil">
+        <span class="diff-icon">★</span>
+        <span class="diff-text"><b>Fácil</b><small>Noções do dia a dia</small></span>
+      </button>
+      <button class="diff diff-medio" data-diff="medio">
+        <span class="diff-icon">★★</span>
+        <span class="diff-text"><b>Médio</b><small>Para quem já observa as paredes</small></span>
+      </button>
+      <button class="diff diff-dificil" data-diff="dificil">
+        <span class="diff-icon">★★★</span>
+        <span class="diff-text"><b>Difícil</b><small>Nível engenheiro</small></span>
+      </button>
+    </div>
+    <button class="btn btn-ghost" data-go="home">← Voltar</button>
+  </section>
+
+  <!-- ============ PERGUNTAS ============ -->
+  <section class="screen" id="s-quiz">
+    <div class="quiz-top">
+      <div class="logo-card small"><img src="logo.jpg" alt="GeoVision"></div>
+      <div class="progress">
+        <div class="progress-label"><span id="q-count">Pergunta 1 de 4</span><span id="q-diff" class="chip">Fácil</span></div>
+        <div class="bar"><i id="q-bar"></i></div>
+      </div>
+    </div>
+    <div class="q-card"><h2 id="q-text"></h2></div>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback" hidden>
+      <div class="fb-head" id="fb-head"></div>
+      <p id="fb-text"></p>
+      <button class="btn btn-primary" id="btn-next">Próxima pergunta →</button>
+    </div>
+  </section>
+
+  <!-- ============ RESULTADO ============ -->
+  <section class="screen" id="s-result">
+    <canvas class="confetti" width="1080" height="1920"></canvas>
+    <div class="logo-card"><img src="logo.jpg" alt="GeoVision"></div>
+    <div class="score-ring"><span id="score-num">75%</span><small>de acerto</small></div>
+    <h2 class="title" id="result-title">Muito bem!</h2>
+    <p class="subtitle" id="result-msg"></p>
+    <button class="btn btn-primary btn-xl" id="btn-roleta">Girar a roleta 🎯</button>
+  </section>
+
+  <!-- ============ ROLETA ============ -->
+  <section class="screen" id="s-wheel">
+    <h2 class="title">Gire e descubra seu brinde!</h2>
+    <div class="wheel-wrap">
+      <svg class="pointer" viewBox="0 0 100 130"><path d="M50 128C50 128 8 78 8 46a42 42 0 0 1 84 0c0 32-42 82-42 82z" fill="#f2811d" stroke="#fff" stroke-width="6"/><circle cx="50" cy="46" r="16" fill="#fff"/></svg>
+      <svg id="wheel" viewBox="0 0 800 800"></svg>
+      <button id="btn-spin" class="spin-hub">GIRAR</button>
+    </div>
+    <p class="subtitle" id="wheel-hint">Toque em <b>GIRAR</b></p>
+  </section>
+
+  <!-- ============ PRÊMIO ============ -->
+  <section class="screen" id="s-prize">
+    <canvas class="confetti" width="1080" height="1920"></canvas>
+    <div class="hero-kicker">Parabéns!</div>
+    <h2 class="title big">Você ganhou</h2>
+    <div class="prize-badge"><svg id="prize-icon"><use href="#i-chaveiro"/></svg></div>
+    <div class="prize-name" id="prize-name">Chaveiro globo</div>
+    <p class="subtitle small">Em caso de rachaduras, fotografe, registre a data<br>e chame um engenheiro. Na dúvida, ligue <b>199</b> (Defesa Civil).</p>
+    <button class="btn btn-primary btn-xl" id="btn-finish">Finalizar</button>
+    <div class="auto" id="auto-msg"></div>
+  </section>
+
+  <!-- ============ ADMIN (toque 5x no canto superior esquerdo) ============ -->
+  <section id="admin" hidden>
+    <div class="admin-box">
+      <h3>Painel do totem</h3>
+      <table id="admin-table"></table>
+      <div class="admin-actions">
+        <button class="btn btn-reset" id="admin-reset">⟲ Reset: 15 chaveiros · 10 garrafas</button>
+        <button class="btn btn-primary" id="admin-close">Fechar</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="perguntas.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+/* GeoVision · Quiz do totem · palco fixo 1080x1920, escalado para a tela */
+:root {
+  --laranja: #f2811d;
+  --laranja-escuro: #d96f12;
+  --laranja-suave: #fef1e4;
+  --azul: #0e5c82;
+  --azul-escuro: #0b4a6b;
+  --petroleo: #0a3a52;
+  --petroleo-fundo: #072a3c;
+  --azul-suave: #e7f0f5;
+  --tinta: #1c2530;
+  --verde: #2e9e5b;
+  --ambar: #e8a93b;
+  --vermelho: #d9463b;
+  --fonte: 'Segoe UI', 'Helvetica Neue', Arial, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden; background: #041c29;
+  font-family: var(--fonte); color: #fff;
+  user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+button { font-family: inherit; cursor: pointer; border: 0; color: inherit; }
+
+#stage {
+  position: absolute; left: 50%; top: 50%;
+  width: 1080px; height: 1920px; transform-origin: center center;
+  background: linear-gradient(170deg, var(--azul) 0%, var(--petroleo) 55%, var(--petroleo-fundo) 100%);
+  overflow: hidden;
+}
+#bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#admin-hotspot { position: absolute; left: 0; top: 0; width: 140px; height: 140px; z-index: 50; }
+
+.screen {
+  position: absolute; inset: 0; display: none; flex-direction: column; align-items: center;
+  padding: 90px 70px 70px; text-align: center;
+}
+.screen.active { display: flex; animation: enter .45s ease both; }
+@keyframes enter { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+
+/* ---------- logo / marca ---------- */
+.logo-card {
+  width: 290px; height: 290px; border-radius: 50%; background: #fff; overflow: hidden;
+  box-shadow: 0 14px 40px rgb(0 0 0 / .35); flex: none; border: 8px solid #fff;
+}
+.logo-card img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); }
+.logo-card.big { width: 420px; height: 420px; margin-top: 0; }
+.logo-card.small { width: 190px; height: 190px; border-width: 6px; }
+.wordmark { font-size: 66px; font-weight: 300; letter-spacing: 2px; margin-top: 18px; }
+.wordmark b { font-weight: 800; color: var(--laranja); }
+
+/* ---------- textos ---------- */
+.hero { margin-top: 34px; }
+.hero-kicker {
+  display: inline-block; font-size: 38px; font-weight: 700; letter-spacing: 6px; text-transform: uppercase;
+  color: var(--laranja); background: rgb(242 129 29 / .14); border: 3px solid var(--laranja);
+  padding: 12px 36px; border-radius: 100px;
+}
+.hero h1 { font-size: 176px; line-height: .95; font-weight: 900; margin-top: 30px; letter-spacing: -3px; text-shadow: 0 8px 30px rgb(0 0 0 / .35); }
+.hero h1 span { color: var(--laranja); }
+.hero p { font-size: 42px; line-height: 1.3; margin-top: 28px; color: #cfe3ee; }
+.title { font-size: 84px; font-weight: 800; line-height: 1.08; margin-top: 50px; }
+.title.big { font-size: 110px; margin-top: 30px; }
+.subtitle { font-size: 44px; line-height: 1.35; margin-top: 26px; color: #cfe3ee; }
+.subtitle.small { font-size: 34px; margin-top: 22px; color: #a9c5d4; }
+.subtitle b { color: var(--laranja); }
+
+/* ---------- botões ---------- */
+.btn {
+  font-size: 52px; font-weight: 800; border-radius: 28px; padding: 36px 70px; transition: transform .12s, filter .12s;
+}
+.btn:active { transform: scale(.96); filter: brightness(.92); }
+.btn-primary { background: var(--laranja); color: #fff; box-shadow: 0 10px 0 var(--laranja-escuro), 0 24px 40px rgb(0 0 0 / .35); }
+.btn-ghost { background: transparent; border: 4px solid rgb(255 255 255 / .55); font-weight: 600; font-size: 44px; padding: 26px 60px; }
+.btn-xl { font-size: 80px; padding: 48px 100px; border-radius: 40px; margin-top: auto; }
+.hero + .btn-xl { margin-top: 56px; animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.045); } }
+
+/* ---------- brindes (início) ---------- */
+.prize-strip { margin-top: auto; display: flex; gap: 26px; width: 100%; }
+.prize-chip {
+  flex: 1; background: #0c4a68; border: 2px solid rgb(255 255 255 / .22); border-radius: 30px;
+  padding: 22px 10px 24px; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-size: 32px; font-weight: 600;
+}
+.prize-chip svg { width: 110px; height: 110px; }
+
+/* ---------- dificuldade ---------- */
+.diff-list { display: flex; flex-direction: column; gap: 44px; width: 100%; margin: 70px 0 auto; }
+.diff {
+  display: flex; align-items: center; gap: 40px; text-align: left; border-radius: 40px; padding: 0 56px;
+  height: 290px; background: #fff; color: var(--tinta); border-left: 40px solid var(--verde);
+  box-shadow: 0 14px 40px rgb(0 0 0 / .3); transition: transform .12s;
+}
+.diff:active { transform: scale(.97); }
+.diff-medio { border-left-color: var(--ambar); }
+.diff-dificil { border-left-color: var(--vermelho); }
+.diff-icon { font-size: 66px; width: 230px; text-align: center; color: var(--laranja); letter-spacing: 2px; flex: none; }
+.diff-text b { display: block; font-size: 88px; font-weight: 800; }
+.diff-text small { display: block; font-size: 36px; color: #5b6673; margin-top: 6px; }
+
+/* ---------- quiz ---------- */
+#s-quiz { padding-top: 70px; }
+.quiz-top { display: flex; align-items: center; gap: 40px; width: 100%; }
+.progress { flex: 1; text-align: left; }
+.progress-label { display: flex; justify-content: space-between; align-items: center; font-size: 44px; font-weight: 700; }
+.chip { font-size: 34px; padding: 8px 30px; border-radius: 100px; background: var(--verde); }
+.chip.medio { background: var(--ambar); color: #3a2a05; }
+.chip.dificil { background: var(--vermelho); }
+.bar { height: 26px; border-radius: 20px; background: rgb(255 255 255 / .18); margin-top: 22px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 25%; background: var(--laranja); border-radius: 20px; transition: width .5s; }
+.q-card {
+  width: 100%; background: #fff; color: var(--tinta); border-radius: 40px; padding: 50px 50px;
+  margin-top: 40px; min-height: 330px; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 14px 40px rgb(0 0 0 / .3); border-bottom: 14px solid var(--laranja);
+}
+.q-card h2 { font-size: 56px; line-height: 1.22; font-weight: 800; }
+.answers { width: 100%; display: flex; flex-direction: column; gap: 22px; margin-top: 34px; }
+.ans {
+  display: flex; align-items: center; gap: 30px; text-align: left; width: 100%; min-height: 156px;
+  padding: 18px 36px 18px 24px; border-radius: 30px; background: rgb(255 255 255 / .96); color: var(--tinta);
+  font-size: 43px; font-weight: 600; line-height: 1.2; border: 6px solid transparent; transition: transform .12s, background .2s;
+}
+.ans:active { transform: scale(.98); }
+.ans .letter {
+  flex: none; width: 90px; height: 90px; border-radius: 50%; background: var(--azul); color: #fff;
+  display: grid; place-items: center; font-size: 48px; font-weight: 800;
+}
+.ans.correct { background: #dcf3e5; border-color: var(--verde); }
+.ans.correct .letter { background: var(--verde); }
+.ans.wrong { background: #fbe3e0; border-color: var(--vermelho); }
+.ans.wrong .letter { background: var(--vermelho); }
+.ans.dim { opacity: .45; }
+.answers.locked .ans { pointer-events: none; }
+
+.feedback {
+  width: 100%; margin-top: auto; background: var(--laranja-suave); color: var(--tinta); border-radius: 36px;
+  padding: 30px 44px 34px; text-align: left; display: flex; flex-direction: column; gap: 12px;
+  box-shadow: 0 -8px 40px rgb(0 0 0 / .25); animation: enter .35s ease both;
+}
+.feedback[hidden] { display: none; }
+.fb-head { font-size: 50px; font-weight: 900; }
+.fb-head.ok { color: var(--verde); } .fb-head.no { color: var(--vermelho); }
+.feedback p { font-size: 34px; line-height: 1.3; }
+.feedback .btn { align-self: center; margin-top: 10px; padding: 26px 70px; font-size: 48px; }
+
+/* ---------- resultado ---------- */
+.score-ring {
+  margin-top: 70px; width: 480px; height: 480px; border-radius: 50%; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; background: radial-gradient(circle, #fff 0 62%, var(--azul-suave) 63%);
+  border: 24px solid var(--laranja); color: var(--petroleo); box-shadow: 0 20px 60px rgb(0 0 0 / .4);
+}
+.score-ring span { font-size: 250px; font-weight: 900; line-height: 1; }
+.score-ring small { font-size: 56px; font-weight: 700; color: #5b6673; }
+#s-result .subtitle { max-width: 900px; }
+
+/* ---------- roleta ---------- */
+.wheel-wrap { position: relative; width: 940px; height: 940px; margin-top: 190px; }
+#wheel { width: 100%; height: 100%; filter: drop-shadow(0 20px 40px rgb(0 0 0 / .45)); transition: transform 6.5s cubic-bezier(.1, .62, .08, 1); }
+.pointer { position: absolute; left: 50%; top: -92px; width: 120px; height: 156px; margin-left: -60px; z-index: 3; filter: drop-shadow(0 6px 10px rgb(0 0 0 / .4)); }
+.spin-hub {
+  position: absolute; left: 50%; top: 50%; width: 230px; height: 230px; margin: -115px 0 0 -115px; border-radius: 50%;
+  background: var(--laranja); color: #fff; font-size: 56px; font-weight: 900; border: 14px solid #fff; z-index: 2;
+  box-shadow: 0 10px 30px rgb(0 0 0 / .5); animation: pulse 1.6s ease-in-out infinite;
+}
+.spin-hub:disabled { animation: none; filter: grayscale(.4) brightness(.9); }
+#s-wheel .subtitle { margin-top: 90px; }
+
+/* ---------- prêmio ---------- */
+#s-prize { padding-top: 130px; }
+.confetti { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+.prize-badge {
+  margin-top: 40px; width: 560px; height: 560px; border-radius: 50%; background: #fff; display: grid; place-items: center;
+  border: 22px solid var(--laranja); box-shadow: 0 0 0 18px rgb(242 129 29 / .25), 0 24px 60px rgb(0 0 0 / .4);
+  animation: pop .8s cubic-bezier(.2, 1.6, .4, 1) both;
+}
+.prize-badge svg { width: 380px; height: 380px; }
+@keyframes pop { from { transform: scale(.2) rotate(-25deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.prize-name { font-size: 100px; font-weight: 900; color: var(--laranja); margin-top: 44px; line-height: 1.05; }
+#s-prize .btn-xl { margin-top: auto; font-size: 64px; padding: 44px 100px; }
+.auto { font-size: 30px; color: #8fb0c2; margin-top: 26px; }
+
+/* ---------- admin ---------- */
+#admin { position: absolute; inset: 0; z-index: 100; background: rgb(0 0 0 / .8); display: grid; place-items: center; }
+#admin[hidden] { display: none; }
+.admin-box { background: #fff; color: var(--tinta); width: 860px; border-radius: 36px; padding: 50px; }
+.admin-box h3 { font-size: 54px; margin-bottom: 30px; }
+#admin-table { width: 100%; border-collapse: collapse; font-size: 40px; }
+#admin-table td, #admin-table th { padding: 16px 10px; border-bottom: 2px solid #e5e7eb; text-align: left; }
+.admin-actions { display: flex; gap: 24px; margin-top: 40px; justify-content: flex-end; }
+.admin-actions .btn { font-size: 38px; padding: 22px 44px; }
+.admin-actions .btn-ghost { border-color: #9aa3ad; color: var(--tinta); }
+
+/* ---------- capa (início) com identidade Jovens Cientistas Cariocas ---------- */
+#s-home { padding-top: 70px; padding-bottom: 50px; }
+#s-home > *:not(.ribbons) { position: relative; z-index: 1; }
+.ribbons { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+.brand-card {
+  width: 100%; background: #fff; border-radius: 48px; padding: 36px 44px; display: flex; align-items: center;
+  justify-content: space-between; gap: 30px; box-shadow: 0 16px 50px rgb(0 0 0 / .35);
+}
+.brand-gv { display: flex; flex-direction: column; align-items: center; flex: none; }
+.gv-circle { width: 230px; height: 230px; border-radius: 50%; overflow: hidden; border: 6px solid var(--azul-suave); }
+.gv-circle img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); }
+.gv-name { font-size: 52px; font-weight: 300; color: var(--petroleo); margin-top: 6px; letter-spacing: 1px; }
+.gv-name b { font-weight: 800; color: var(--laranja); }
+.brand-div { width: 4px; align-self: stretch; background: linear-gradient(#5b52c9, #f77ac4, #ffa400, #00c4a0); border-radius: 4px; flex: none; }
+.brand-jcc { width: 520px; height: auto; flex: none; }
+
+.partners { width: 100%; margin-top: 34px; background: #fff; border-radius: 36px; padding: 18px 30px; box-shadow: 0 10px 40px rgb(0 0 0 / .3); }
+.partners img { display: block; width: 100%; height: auto; }
+.prize-strip { margin-top: auto; }
+
+/* capa v2: marcas lado a lado numa única arte, sem brindes */
+.brand-card { padding: 30px 40px; justify-content: center; }
+.brand-card img { width: 100%; height: auto; display: block; }
+#s-home .hero { margin-top: auto; }
+#s-home .partners { margin-top: auto; }
+
+/* capa v3: marcas sem retângulo; contorno branco suave garante leitura no fundo escuro */
+.brand-card { background: transparent; box-shadow: none; padding: 10px 0; border-radius: 0; }
+.brand-card img { filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 0 10px rgb(255 255 255 / .8)); }
+#s-home .brand-card { width: calc(100% + 60px); margin: 130px -30px 0; padding: 0; }
+.brand-card img { filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 0 8px rgb(255 255 255 / .55)); }
+#s-home .brand-card { width: 760px; margin: 120px 0 0; }
+/* zonas da capa: logos entre y=72 e y=360; desafio→botão entre y=540 e y=1475 */
+#s-home { padding-top: 0; }
+#s-home .brand-card { width: 760px; height: 288px; margin: 72px 0 0; display: flex; align-items: center; justify-content: center; }
+#s-home .brand-card img { width: 100%; height: 100%; object-fit: contain; }
+#s-home .hero { margin-top: 130px; }
+
+.score-ring span { font-size: 150px; letter-spacing: -4px; }
+#s-result .confetti { z-index: 5; }
+#s-home .btn-xl { margin-top: 150px; }
+.admin-actions { flex-direction: column; }
+.btn-reset { background: var(--vermelho); color: #fff; font-size: 38px; padding: 26px 40px; border-radius: 28px; font-weight: 800; }

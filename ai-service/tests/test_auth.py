@@ -78,8 +78,7 @@ def promover(papel: str = "defesa_civil", email: str = EMAIL) -> None:
 def token_da_defesa_civil(cliente) -> str:
     cadastrar(cliente)
     promover()
-    # Novo login: o papel viaja assinado dentro do token, então o token
-    # emitido antes da promoção continua sendo de cidadão.
+    # O login renovado continua sendo o caminho normal depois da promoção.
     return cliente.post("/api/auth/login", json={"email": EMAIL, "senha": SENHA}).json()["token"]
 
 
@@ -207,6 +206,28 @@ def test_cidadao_nao_muda_status_de_alerta(cliente):
 def test_defesa_civil_acessa_o_painel(cliente):
     token = token_da_defesa_civil(cliente)
     assert cliente.get("/api/alertas/defesa-civil/listar", headers=bearer(token)).status_code == 200
+
+
+def test_promocao_libera_sessao_antiga_imediatamente(cliente):
+    token_ainda_com_claim_cidadao = cadastrar(cliente)
+    promover("admin")
+
+    resposta = cliente.get(
+        "/api/alertas/defesa-civil/listar",
+        headers=bearer(token_ainda_com_claim_cidadao),
+    )
+    assert resposta.status_code == 200
+
+
+def test_revogacao_bloqueia_sessao_antiga_imediatamente(cliente):
+    token_ainda_com_claim_defesa = token_da_defesa_civil(cliente)
+    promover("cidadao")
+
+    resposta = cliente.get(
+        "/api/alertas/defesa-civil/listar",
+        headers=bearer(token_ainda_com_claim_defesa),
+    )
+    assert resposta.status_code == 403
 
 
 def test_status_fora_do_conjunto_conhecido_e_recusado(cliente):

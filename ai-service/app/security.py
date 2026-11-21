@@ -6,9 +6,10 @@ usuário — eles aparecem em `alertas.usuario_id` e no caminho das fotos em
 /uploads/<usuario_id>/<foto>.jpg — assumia a sessão daquele usuário. O token
 também não expirava nunca.
 
-Aqui o token vira um JWT assinado com SEGREDO_JWT, com expiração, e o papel
-do usuário viaja dentro dele assinado, para que as rotas da Defesa Civil
-possam confiar no papel sem reconsultar o banco a cada requisição.
+Aqui o token vira um JWT assinado com SEGREDO_JWT e com expiração. O papel
+viaja no token para identificar a sessão, mas as rotas administrativas
+confirmam o papel atual no banco. Assim, uma promoção ou revogação passa a
+valer imediatamente, sem depender da expiração de uma sessão antiga.
 """
 
 from __future__ import annotations
@@ -22,6 +23,7 @@ from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from app.config import obter_config
+from app.db import obter_conexao
 
 logger = logging.getLogger(__name__)
 
@@ -96,9 +98,18 @@ def exigir_defesa_civil(sessao: Sessao = Depends(sessao_atual)) -> Sessao:
     403 e não 404: o usuário está autenticado e a rota existe — esconder isso
     só dificultaria o suporte, já que a existência do painel é pública.
     """
-    if sessao.papel not in PAPEIS_DEFESA_CIVIL:
+    # O papel gravado no JWT pode ter ficado obsoleto depois de uma promoção
+    # ou revogação. Consultar o banco também impede que um administrador
+    # removido preserve acesso durante as 72 horas de validade do token.
+    with obter_conexao() as conn:
+        usuario = conn.execute(
+            "SELECT papel FROM usuarios WHERE id = ?", (sessao.usuario_id,)
+        ).fetchone()
+
+    papel_atual = usuario["papel"] if usuario else None
+    if papel_atual not in PAPEIS_DEFESA_CIVIL:
         raise HTTPException(
             status.HTTP_403_FORBIDDEN,
             detail="Esta área é exclusiva da equipe da Defesa Civil.",
         )
-    return sessao
+    return Sessao(usuario_id=sessao.usuario_id, papel=papel_atual)

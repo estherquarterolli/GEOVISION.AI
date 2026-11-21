@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "frontend", "run", "dev", "--", "--port", "5180"],
       "port": 5180
+    },
+    {
+      "name": "quiz-totem",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "5190", "--directory", "quiz-totem"],
+      "port": 5190
     }
   ]
 }
